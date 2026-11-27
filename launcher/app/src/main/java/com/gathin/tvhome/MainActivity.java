@@ -320,11 +320,7 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
         sky = findViewById(R.id.sky);
         sky.setIntensity(cfg.skyIntensity);
         dither = findViewById(R.id.dither);
-        if (dither != null && getResources().getBoolean(R.bool.dither_background)) {
-            dither.configure(getResources().getInteger(R.integer.dither_pixel_size) * density,
-                    getResources().getInteger(R.integer.dither_hue_cycle_seconds));
-            dither.setVisibility(View.VISIBLE);
-        } else if (dither != null) {
+        if (dither != null) {
             root.removeView(dither);
             dither = null;
         }
